@@ -5,6 +5,8 @@ with its data in a **free Neon Postgres database**. You get a URL like
 `https://league-draft-analyzer.onrender.com`. Riot only sees your crawl on your own
 computer: the server never needs your Riot key.
 
+Neon gives two connection strings (direct and "pooled", with `-pooler` in the host). Either works: the project switches to the direct one by itself.
+
 Free-tier facts: Render puts the site to sleep after 15 idle minutes (the first visit then
 takes about a minute to wake it), and Neon's free database holds 0.5 GB.
 

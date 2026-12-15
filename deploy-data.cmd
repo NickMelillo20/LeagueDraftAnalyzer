@@ -19,6 +19,8 @@ echo Paste your Neon connection string (starts with postgresql://) and press Ent
 echo It stays on this computer and is not saved.
 set /p NEON_URL=Connection string: 
 if "%NEON_URL%"=="" goto :failed
+rem Use the direct host: the pooled one keeps session settings that break a restore.
+set "NEON_URL=%NEON_URL:-pooler=%"
 
 echo.
 echo Copying the local database online. This can take a minute...

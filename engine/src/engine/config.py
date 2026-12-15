@@ -32,17 +32,25 @@ class Settings(BaseSettings):
 
     @field_validator("database_url", mode="after")
     @classmethod
-    def _use_the_psycopg_driver(cls, value: SecretStr) -> SecretStr:
-        """Hosts (Neon, Render, Heroku...) hand out `postgres://` or `postgresql://` URLs.
+    def _fix_up_hosted_database_url(cls, value: SecretStr) -> SecretStr:
+        """Make the URL a hosting provider hands out work with this project.
 
-        SQLAlchemy would then look for the psycopg2 driver, which this project does not
-        install, so name the driver we do use.
+        1. Hosts (Neon, Render, Heroku...) give `postgres://` or `postgresql://` URLs.
+           SQLAlchemy would then look for the psycopg2 driver, which is not installed, so
+           name the driver we do use.
+        2. Neon's pooled host (`-pooler`) shares server connections between clients without
+           resetting session settings. A restore that empties `search_path` can then break
+           later connections ("no schema has been selected to create in"). The engine keeps
+           its own small connection pool, so it uses the direct host instead.
         """
         url = value.get_secret_value()
         for prefix in ("postgres://", "postgresql://"):
             if url.startswith(prefix):
-                return SecretStr("postgresql+psycopg://" + url[len(prefix) :])
-        return value
+                url = "postgresql+psycopg://" + url[len(prefix) :]
+                break
+        if ".neon.tech" in url:
+            url = url.replace("-pooler.", ".", 1)
+        return SecretStr(url)
 
     # Optional for now: the API and tests run without it. Ingestion (M3) will require it.
     riot_api_key: SecretStr | None = None

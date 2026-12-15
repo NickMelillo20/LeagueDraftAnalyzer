@@ -69,3 +69,20 @@ def test_database_url_with_a_driver_is_left_alone():
     url = "postgresql+psycopg://lda@127.0.0.1:5432/lda"
 
     assert Settings(database_url=url).database_url.get_secret_value() == url
+
+
+def test_neon_pooler_host_is_swapped_for_the_direct_host():
+    pooled = "postgresql://u:pw@ep-silent-truth-abc123-pooler.c-11.us-east-1.aws.neon.tech/neondb?sslmode=require"
+
+    url = Settings(database_url=pooled).database_url.get_secret_value()
+
+    assert "-pooler" not in url
+    assert url.startswith(
+        "postgresql+psycopg://u:pw@ep-silent-truth-abc123.c-11.us-east-1.aws.neon.tech/"
+    )
+
+
+def test_other_hosts_containing_pooler_are_left_alone():
+    url = "postgresql+psycopg://u:pw@my-pooler.example.com/lda"
+
+    assert Settings(database_url=url).database_url.get_secret_value() == url

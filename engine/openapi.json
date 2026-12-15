@@ -1,0 +1,1052 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "League Draft Analyzer Engine",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/champions": {
+      "get": {
+        "summary": "List Champions",
+        "operationId": "list_champions_champions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChampionListOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recommend": {
+      "post": {
+        "summary": "Post Recommend",
+        "operationId": "post_recommend_recommend_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict": {
+      "post": {
+        "summary": "Predict",
+        "description": "Win probability for a completed draft, with the factors that moved it most.",
+        "operationId": "predict_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data-summary": {
+      "get": {
+        "summary": "Data Summary",
+        "operationId": "data_summary_data_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lane-matchups": {
+      "post": {
+        "summary": "Lane Matchups",
+        "operationId": "lane_matchups_lane_matchups_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LaneMatchupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaneMatchupResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "description": "Liveness check. The API answers even if Postgres is down, and reports which part failed.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Candidate": {
+        "properties": {
+          "champion_id": {
+            "type": "integer",
+            "title": "Champion Id"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "win_rate": {
+            "type": "number",
+            "title": "Win Rate"
+          },
+          "games": {
+            "type": "integer",
+            "title": "Games"
+          },
+          "factors": {
+            "items": {
+              "$ref": "#/components/schemas/Factor"
+            },
+            "type": "array",
+            "title": "Factors"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "champion_id",
+          "score",
+          "win_rate",
+          "games",
+          "factors",
+          "summary"
+        ],
+        "title": "Candidate"
+      },
+      "ChampionListOut": {
+        "properties": {
+          "patch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patch"
+          },
+          "champions": {
+            "items": {
+              "$ref": "#/components/schemas/ChampionOut"
+            },
+            "type": "array",
+            "title": "Champions"
+          },
+          "role_games_patch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role Games Patch"
+          }
+        },
+        "type": "object",
+        "required": [
+          "patch",
+          "champions",
+          "role_games_patch"
+        ],
+        "title": "ChampionListOut"
+      },
+      "ChampionOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "image_url": {
+            "type": "string",
+            "title": "Image Url"
+          },
+          "role_games": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Role Games"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "title",
+          "tags",
+          "image_url",
+          "role_games"
+        ],
+        "title": "ChampionOut"
+      },
+      "DataSummary": {
+        "properties": {
+          "matches": {
+            "type": "integer",
+            "title": "Matches"
+          },
+          "ignored_matches": {
+            "type": "integer",
+            "title": "Ignored Matches"
+          },
+          "players": {
+            "type": "integer",
+            "title": "Players"
+          },
+          "lowest_tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lowest Tier"
+          },
+          "patches": {
+            "type": "integer",
+            "title": "Patches"
+          },
+          "newest_patch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newest Patch"
+          },
+          "newest_patch_matches": {
+            "type": "integer",
+            "title": "Newest Patch Matches"
+          },
+          "first_game": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Game"
+          },
+          "last_game": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Game"
+          }
+        },
+        "type": "object",
+        "required": [
+          "matches",
+          "ignored_matches",
+          "players",
+          "lowest_tier",
+          "patches",
+          "newest_patch",
+          "newest_patch_matches",
+          "first_game",
+          "last_game"
+        ],
+        "title": "DataSummary"
+      },
+      "Factor": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "role",
+              "matchup",
+              "synergy"
+            ],
+            "title": "Kind"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "games": {
+            "type": "integer",
+            "title": "Games"
+          },
+          "edge": {
+            "type": "number",
+            "title": "Edge"
+          },
+          "low_data": {
+            "type": "boolean",
+            "title": "Low Data"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "label",
+          "value",
+          "games",
+          "edge",
+          "low_data",
+          "detail"
+        ],
+        "title": "Factor"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "database": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
+            "title": "Database"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "database"
+        ],
+        "title": "HealthResponse"
+      },
+      "LaneChampions": {
+        "properties": {
+          "top": {
+            "type": "integer",
+            "title": "Top"
+          },
+          "jungle": {
+            "type": "integer",
+            "title": "Jungle"
+          },
+          "middle": {
+            "type": "integer",
+            "title": "Middle"
+          },
+          "bottom": {
+            "type": "integer",
+            "title": "Bottom"
+          },
+          "support": {
+            "type": "integer",
+            "title": "Support"
+          }
+        },
+        "type": "object",
+        "required": [
+          "top",
+          "jungle",
+          "middle",
+          "bottom",
+          "support"
+        ],
+        "title": "LaneChampions",
+        "description": "One champion id per lane for one team."
+      },
+      "LaneMatchup": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "top",
+              "jungle",
+              "middle",
+              "bottom",
+              "support"
+            ],
+            "title": "Role"
+          },
+          "blue_id": {
+            "type": "integer",
+            "title": "Blue Id"
+          },
+          "red_id": {
+            "type": "integer",
+            "title": "Red Id"
+          },
+          "games": {
+            "type": "integer",
+            "title": "Games"
+          },
+          "blue_win_rate": {
+            "type": "number",
+            "title": "Blue Win Rate"
+          },
+          "edge": {
+            "type": "number",
+            "title": "Edge"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "major",
+              "clear",
+              "even",
+              "no_data"
+            ],
+            "title": "Level"
+          },
+          "favors": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "blue",
+                  "red"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Favors"
+          },
+          "low_data": {
+            "type": "boolean",
+            "title": "Low Data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "blue_id",
+          "red_id",
+          "games",
+          "blue_win_rate",
+          "edge",
+          "level",
+          "favors",
+          "low_data"
+        ],
+        "title": "LaneMatchup"
+      },
+      "LaneMatchupRequest": {
+        "properties": {
+          "lanes": {
+            "items": {
+              "$ref": "#/components/schemas/LanePair"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Lanes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lanes"
+        ],
+        "title": "LaneMatchupRequest"
+      },
+      "LaneMatchupResponse": {
+        "properties": {
+          "lanes": {
+            "items": {
+              "$ref": "#/components/schemas/LaneMatchup"
+            },
+            "type": "array",
+            "title": "Lanes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lanes"
+        ],
+        "title": "LaneMatchupResponse"
+      },
+      "LanePair": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "top",
+              "jungle",
+              "middle",
+              "bottom",
+              "support"
+            ],
+            "title": "Role"
+          },
+          "blue_id": {
+            "type": "integer",
+            "title": "Blue Id"
+          },
+          "red_id": {
+            "type": "integer",
+            "title": "Red Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "blue_id",
+          "red_id"
+        ],
+        "title": "LanePair"
+      },
+      "ModelInfo": {
+        "properties": {
+          "trained_at": {
+            "type": "string",
+            "title": "Trained At"
+          },
+          "serving_matches": {
+            "type": "integer",
+            "title": "Serving Matches"
+          },
+          "train_matches": {
+            "type": "integer",
+            "title": "Train Matches"
+          },
+          "test_matches": {
+            "type": "integer",
+            "title": "Test Matches"
+          },
+          "test_accuracy": {
+            "type": "number",
+            "title": "Test Accuracy"
+          },
+          "test_accuracy_ci_low": {
+            "type": "number",
+            "title": "Test Accuracy Ci Low"
+          },
+          "test_accuracy_ci_high": {
+            "type": "number",
+            "title": "Test Accuracy Ci High"
+          },
+          "baseline_accuracy": {
+            "type": "number",
+            "title": "Baseline Accuracy"
+          },
+          "patches": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Patches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "trained_at",
+          "serving_matches",
+          "train_matches",
+          "test_matches",
+          "test_accuracy",
+          "test_accuracy_ci_low",
+          "test_accuracy_ci_high",
+          "baseline_accuracy",
+          "patches"
+        ],
+        "title": "ModelInfo"
+      },
+      "PickIn": {
+        "properties": {
+          "champion_id": {
+            "type": "integer",
+            "title": "Champion Id"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "jungle",
+                  "middle",
+                  "bottom",
+                  "support"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "champion_id"
+        ],
+        "title": "PickIn"
+      },
+      "PredictFactor": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "points": {
+            "type": "number",
+            "title": "Points"
+          },
+          "favors": {
+            "type": "string",
+            "enum": [
+              "blue",
+              "red"
+            ],
+            "title": "Favors"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "label",
+          "points",
+          "favors",
+          "detail"
+        ],
+        "title": "PredictFactor"
+      },
+      "PredictRequest": {
+        "properties": {
+          "blue": {
+            "$ref": "#/components/schemas/LaneChampions"
+          },
+          "red": {
+            "$ref": "#/components/schemas/LaneChampions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "blue",
+          "red"
+        ],
+        "title": "PredictRequest"
+      },
+      "PredictResponse": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "blue_win_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blue Win Probability"
+          },
+          "red_win_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Red Win Probability"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "factors": {
+            "items": {
+              "$ref": "#/components/schemas/PredictFactor"
+            },
+            "type": "array",
+            "title": "Factors"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "available",
+          "message",
+          "blue_win_probability",
+          "red_win_probability",
+          "model",
+          "factors",
+          "warnings"
+        ],
+        "title": "PredictResponse"
+      },
+      "RecommendRequest": {
+        "properties": {
+          "patch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patch"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "blue",
+              "red"
+            ],
+            "title": "Side"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "top",
+              "jungle",
+              "middle",
+              "bottom",
+              "support"
+            ],
+            "title": "Role"
+          },
+          "blue": {
+            "$ref": "#/components/schemas/TeamDraft"
+          },
+          "red": {
+            "$ref": "#/components/schemas/TeamDraft"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 5
+          }
+        },
+        "type": "object",
+        "required": [
+          "side",
+          "role",
+          "blue",
+          "red"
+        ],
+        "title": "RecommendRequest"
+      },
+      "RecommendResponse": {
+        "properties": {
+          "patch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patch"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "blue",
+              "red"
+            ],
+            "title": "Side"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "top",
+              "jungle",
+              "middle",
+              "bottom",
+              "support"
+            ],
+            "title": "Role"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "avoid": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "type": "array",
+            "title": "Avoid"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "patch",
+          "side",
+          "role",
+          "candidates",
+          "avoid",
+          "warnings"
+        ],
+        "title": "RecommendResponse"
+      },
+      "TeamDraft": {
+        "properties": {
+          "picks": {
+            "items": {
+              "$ref": "#/components/schemas/PickIn"
+            },
+            "type": "array",
+            "title": "Picks",
+            "default": []
+          },
+          "bans": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Bans",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "TeamDraft"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

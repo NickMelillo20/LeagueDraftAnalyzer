@@ -1,0 +1,161 @@
+{
+  "metadata": {
+    "dataVersion": "2",
+    "matchId": "NA1_5000000001",
+    "participants": [
+      "puuid-01",
+      "puuid-02",
+      "puuid-03",
+      "puuid-04",
+      "puuid-05",
+      "puuid-06",
+      "puuid-07",
+      "puuid-08",
+      "puuid-09",
+      "puuid-10"
+    ]
+  },
+  "info": {
+    "gameCreation": 1765000000000,
+    "gameDuration": 1843,
+    "gameEndedInEarlySurrender": false,
+    "gameVersion": "15.24.123.456",
+    "queueId": 420,
+    "participants": [
+      {
+        "puuid": "puuid-01",
+        "teamId": 100,
+        "championId": 266,
+        "teamPosition": "TOP",
+        "win": true,
+        "gameEndedInEarlySurrender": false
+      },
+      {
+        "puuid": "puuid-02",
+        "teamId": 100,
+        "championId": 64,
+        "teamPosition": "JUNGLE",
+        "win": true,
+        "gameEndedInEarlySurrender": false
+      },
+      {
+        "puuid": "puuid-03",
+        "teamId": 100,
+        "championId": 103,
+        "teamPosition": "MIDDLE",
+        "win": true,
+        "gameEndedInEarlySurrender": false
+      },
+      {
+        "puuid": "puuid-04",
+        "teamId": 100,
+        "championId": 22,
+        "teamPosition": "BOTTOM",
+        "win": true,
+        "gameEndedInEarlySurrender": false
+      },
+      {
+        "puuid": "puuid-05",
+        "teamId": 100,
+        "championId": 412,
+        "teamPosition": "UTILITY",
+        "win": true,
+        "gameEndedInEarlySurrender": false
+      },
+      {
+        "puuid": "puuid-06",
+        "teamId": 200,
+        "championId": 54,
+        "teamPosition": "TOP",
+        "win": false,
+        "gameEndedInEarlySurrender": false
+      },
+      {
+        "puuid": "puuid-07",
+        "teamId": 200,
+        "championId": 121,
+        "teamPosition": "JUNGLE",
+        "win": false,
+        "gameEndedInEarlySurrender": false
+      },
+      {
+        "puuid": "puuid-08",
+        "teamId": 200,
+        "championId": 238,
+        "teamPosition": "MIDDLE",
+        "win": false,
+        "gameEndedInEarlySurrender": false
+      },
+      {
+        "puuid": "puuid-09",
+        "teamId": 200,
+        "championId": 81,
+        "teamPosition": "BOTTOM",
+        "win": false,
+        "gameEndedInEarlySurrender": false
+      },
+      {
+        "puuid": "puuid-10",
+        "teamId": 200,
+        "championId": 89,
+        "teamPosition": "UTILITY",
+        "win": false,
+        "gameEndedInEarlySurrender": false
+      }
+    ],
+    "teams": [
+      {
+        "teamId": 100,
+        "win": true,
+        "bans": [
+          {
+            "championId": 157,
+            "pickTurn": 1
+          },
+          {
+            "championId": -1,
+            "pickTurn": 3
+          },
+          {
+            "championId": 777,
+            "pickTurn": 5
+          },
+          {
+            "championId": 55,
+            "pickTurn": 7
+          },
+          {
+            "championId": 84,
+            "pickTurn": 9
+          }
+        ]
+      },
+      {
+        "teamId": 200,
+        "win": false,
+        "bans": [
+          {
+            "championId": 18,
+            "pickTurn": 2
+          },
+          {
+            "championId": 91,
+            "pickTurn": 4
+          },
+          {
+            "championId": 523,
+            "pickTurn": 6
+          },
+          {
+            "championId": 38,
+            "pickTurn": 8
+          },
+          {
+            "championId": 245,
+            "pickTurn": 10
+          }
+        ]
+      }
+    ]
+  }
+}

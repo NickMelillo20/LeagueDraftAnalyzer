@@ -1,0 +1,13 @@
+# Render Blueprint: Render > New > Blueprint > pick this repository.
+# One free web service built from the Dockerfile. The database lives on Neon (free, does
+# not expire) and its connection string is typed into Render's dashboard, never committed.
+services:
+  - type: web
+    name: league-draft-analyzer
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false

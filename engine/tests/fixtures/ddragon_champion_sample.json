@@ -1,0 +1,59 @@
+{
+  "type": "champion",
+  "format": "standAloneComplex",
+  "version": "15.24.1",
+  "data": {
+    "Aatrox": {
+      "version": "15.24.1",
+      "id": "Aatrox",
+      "key": "266",
+      "name": "Aatrox",
+      "title": "the Darkin Blade",
+      "blurb": "Once honored defenders of Shurima against the Void...",
+      "info": { "attack": 8, "defense": 4, "magic": 3, "difficulty": 4 },
+      "image": { "full": "Aatrox.png", "sprite": "champion0.png", "group": "champion", "x": 0, "y": 0, "w": 48, "h": 48 },
+      "tags": ["Fighter"],
+      "partype": "Blood Well",
+      "stats": { "hp": 650, "movespeed": 345 }
+    },
+    "KogMaw": {
+      "version": "15.24.1",
+      "id": "KogMaw",
+      "key": "96",
+      "name": "Kog'Maw",
+      "title": "the Mouth of the Abyss",
+      "blurb": "Belched forth from a rotting Void incursion...",
+      "info": { "attack": 8, "defense": 2, "magic": 5, "difficulty": 6 },
+      "image": { "full": "KogMaw.png", "sprite": "champion1.png", "group": "champion", "x": 432, "y": 0, "w": 48, "h": 48 },
+      "tags": ["Marksman", "Mage"],
+      "partype": "Mana",
+      "stats": { "hp": 635, "movespeed": 330 }
+    },
+    "MonkeyKing": {
+      "version": "15.24.1",
+      "id": "MonkeyKing",
+      "key": "62",
+      "name": "Wukong",
+      "title": "the Monkey King",
+      "blurb": "Wukong is a vastayan trickster...",
+      "info": { "attack": 8, "defense": 5, "magic": 2, "difficulty": 3 },
+      "image": { "full": "MonkeyKing.png", "sprite": "champion2.png", "group": "champion", "x": 96, "y": 0, "w": 48, "h": 48 },
+      "tags": ["Fighter", "Tank"],
+      "partype": "Mana",
+      "stats": { "hp": 610, "movespeed": 340 }
+    },
+    "Nunu": {
+      "version": "15.24.1",
+      "id": "Nunu",
+      "key": "20",
+      "name": "Nunu & Willump",
+      "title": "the Boy and His Yeti",
+      "blurb": "Once upon a time, there was a boy who wanted to prove he was a hero...",
+      "info": { "attack": 4, "defense": 6, "magic": 7, "difficulty": 4 },
+      "image": { "full": "Nunu.png", "sprite": "champion2.png", "group": "champion", "x": 432, "y": 48, "w": 48, "h": 48 },
+      "tags": ["Tank", "Mage"],
+      "partype": "Mana",
+      "stats": { "hp": 610, "movespeed": 345 }
+    }
+  }
+}

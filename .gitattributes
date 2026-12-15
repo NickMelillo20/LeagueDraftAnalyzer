@@ -1,0 +1,8 @@
+# Normalize line endings so Windows checkouts do not create CRLF diffs.
+* text=auto eol=lf
+*.ico binary
+*.woff2 binary
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.sh text eol=lf
+Dockerfile text eol=lf

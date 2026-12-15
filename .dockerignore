@@ -1,0 +1,15 @@
+.git
+.github
+**/node_modules
+**/.next
+**/__pycache__
+**/.venv
+**/.pytest_cache
+**/.ruff_cache
+.env
+.env.*
+!.env.example
+docs
+*.cmd
+web/tests
+engine/tests
